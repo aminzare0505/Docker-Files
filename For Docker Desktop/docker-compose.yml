@@ -1,0 +1,22 @@
+name: Mongo28018
+version: "3.8"
+services:
+  mongo:
+    image: docker.arvancloud.ir/mongo:7.0
+    container_name: mongo28018
+    ports:
+      - "28018:28018"       # پورت میزبان:پورت کانتینر
+    networks:
+      - mongonet
+    volumes:
+      - /c/Mongo-Docker/Mongo-Docker28018/data:/data/db
+      - /c/Mongo-Docker/Mongo-Docker28018/Log:/var/log/mongodb
+      - /c/Mongo-Docker/Mongo-Docker28018/ConfigFiles/keyfile.txt:/home/keyfile.txt:rw
+      - /c/Mongo-Docker/Mongo-Docker28018/ConfigFiles/mongod.conf:/etc/mongod.conf:ro
+    command: ["--config", "/etc/mongod.conf"]
+    restart: unless-stopped
+  
+
+networks:
+  mongonet:
+    external: true

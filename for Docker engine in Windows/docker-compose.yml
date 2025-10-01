@@ -1,0 +1,22 @@
+#name: Mongo28018
+#version: "3.8"
+services:
+  mongo:
+    image: mongo:7.0
+    container_name: mongo28018
+    ports:
+      - "28017:28017"      
+    networks:
+      - mongonet
+    volumes:
+      - C:\Mongo-Docker\Mongo-Docker28018/data:C:\mongodata
+      - C:\Mongo-Docker\Mongo-Docker28018/Log:C:\mongolog
+      - C:\Mongo-Docker\Mongo-Docker28018/ConfigFiles/:C:\mongoconfig\
+     # - C:\Mongo-Docker\Mongo-Docker28018/ConfigFiles/:/MongoConfig
+    command: ["mongod", "--config", "C:/mongoconfig/mongod.conf"]
+    restart: unless-stopped
+  
+
+networks:
+  mongonet:
+    external: true
